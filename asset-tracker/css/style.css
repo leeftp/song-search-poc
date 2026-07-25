@@ -99,19 +99,21 @@ th.num, td.num { text-align: right; }
 .col-no { width: 36px; text-align: center; color: var(--muted); }
 .col-del { width: 34px; border: none; background: transparent; }
 
+/* 横長テーブルの列幅が入力欄の既定幅で膨らまないよう、幅は px で明示する */
 input.cell {
   border: 1px solid transparent;
   background: transparent;
   font: inherit;
-  width: 100%;
-  min-width: 70px;
+  width: 130px;
+  min-width: 0;
   padding: 2px 4px;
   border-radius: 4px;
 }
-input.cell.num { text-align: right; min-width: 90px; }
-input.cell.note { min-width: 160px; }
+input.cell.num { text-align: right; width: 100px; }
+input.cell.num.month { width: 74px; }
+input.cell.note { width: 180px; }
 input.cell.inline { width: 100px; display: inline-block; }
-input.cell.wide { width: 100%; border: 1px solid var(--border); background: #fff; }
+input.cell.wide { width: 100%; max-width: 600px; border: 1px solid var(--border); background: #fff; }
 input.cell:hover { border-color: var(--border); background: #fff; }
 input.cell:focus { outline: none; border-color: var(--accent); background: #fff; }
 
@@ -124,6 +126,74 @@ tr.grandtotal td {
   font-weight: bold;
   font-size: 15px;
 }
+
+/* ---- 月次テーブル(12ヶ月の横長表) ---- */
+
+table.monthly { min-width: max-content; }
+
+th.month, td.month { min-width: 86px; width: 86px; }
+
+th.total, td.total {
+  background: var(--grandtotal-bg);
+  font-weight: bold;
+}
+tr.subtotal td.total, tr.grandtotal td.total { background: #d9e5fb; }
+td.total input.cell.recorded {
+  background: #fff;
+  border: 1px dashed var(--accent);
+}
+
+/* 横スクロールしても項目名が見えるように1列目を固定する */
+th.sticky, td.sticky {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--panel);
+  min-width: 150px;
+  box-shadow: 1px 0 0 var(--border);
+}
+th.sticky { background: #f0f3f7; z-index: 3; }
+tr.subtotal td.sticky { background: var(--subtotal-bg); }
+tr.grandtotal td.sticky { background: var(--grandtotal-bg); }
+td.col-no.sticky, th.col-no.sticky { min-width: 36px; }
+
+.col-mini { width: 44px; }
+
+.btn-mini {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 6px;
+}
+.btn-mini:hover { border-color: var(--accent); color: var(--accent); }
+
+.year-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.year-select {
+  font: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+.btn-year { padding: 5px 10px; }
+
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .btn {
   border: 1px solid var(--border);
@@ -188,6 +258,7 @@ tr.grandtotal td {
 .big-number { font-size: 26px; font-weight: bold; margin: 6px 0; }
 
 .chart { max-width: 800px; width: 100%; }
-.chart .bar { fill: var(--accent); opacity: 0.85; }
+.chart .bar { fill: var(--accent); opacity: 0.55; }
+.chart .bar-current { opacity: 1; }
 .chart .axis { font-size: 13px; fill: var(--muted); }
 .chart .val { font-size: 12px; fill: var(--text); }

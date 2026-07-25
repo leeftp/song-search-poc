@@ -23,11 +23,11 @@ const store = (() => {
 function loadData() {
   try {
     const raw = store.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) return migrateData(JSON.parse(raw));
   } catch (e) {
     console.warn("保存データの読込に失敗したため初期データを使用します", e);
   }
-  return structuredClone(INITIAL_DATA);
+  return migrateData(structuredClone(INITIAL_DATA));
 }
 
 function saveData(data) {
@@ -40,7 +40,7 @@ function saveData(data) {
 
 function resetData() {
   store.removeItem(STORAGE_KEY);
-  return structuredClone(INITIAL_DATA);
+  return migrateData(structuredClone(INITIAL_DATA));
 }
 
 function exportJson(data) {
@@ -63,7 +63,7 @@ function importJson(file, onLoaded) {
         alert("このファイルは資産データのバックアップではないようです。");
         return;
       }
-      onLoaded(data);
+      onLoaded(migrateData(data));
     } catch (e) {
       alert("JSONの読み込みに失敗しました: " + e.message);
     }
