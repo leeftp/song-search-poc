@@ -1,0 +1,193 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --border: #dde3ea;
+  --text: #1f2933;
+  --muted: #6b7a8c;
+  --accent: #2563eb;
+  --accent-soft: #e8effd;
+  --danger: #dc2626;
+  --subtotal-bg: #f0f4fa;
+  --grandtotal-bg: #e8effd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 { margin: 0; font-size: 18px; }
+
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+nav#tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 20px 0;
+  flex-wrap: wrap;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: #eef1f5;
+  padding: 8px 18px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tab.active {
+  background: var(--panel);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+main {
+  background: var(--panel);
+  margin: 0 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: 0 8px 8px 8px;
+  padding: 20px;
+  min-height: 60vh;
+}
+
+footer { padding: 0 20px 20px; color: var(--muted); font-size: 12px; }
+
+.block { margin-bottom: 28px; }
+.block h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+  padding-left: 8px;
+  border-left: 4px solid var(--accent);
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 4px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th { background: #f0f3f7; font-weight: 600; font-size: 13px; }
+th.num, td.num { text-align: right; }
+.col-no { width: 36px; text-align: center; color: var(--muted); }
+.col-del { width: 34px; border: none; background: transparent; }
+
+input.cell {
+  border: 1px solid transparent;
+  background: transparent;
+  font: inherit;
+  width: 100%;
+  min-width: 70px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+input.cell.num { text-align: right; min-width: 90px; }
+input.cell.note { min-width: 160px; }
+input.cell.inline { width: 100px; display: inline-block; }
+input.cell.wide { width: 100%; border: 1px solid var(--border); background: #fff; }
+input.cell:hover { border-color: var(--border); background: #fff; }
+input.cell:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+tr.subtotal td {
+  background: var(--subtotal-bg);
+  font-weight: bold;
+}
+tr.grandtotal td {
+  background: var(--grandtotal-bg);
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-add { margin-top: 6px; }
+.btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+.btn-file { display: inline-block; }
+.btn-file input { display: none; }
+
+.btn-del {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.btn-del:hover { color: var(--danger); background: #fde8e8; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.hint { color: var(--muted); font-size: 12px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, #fff, #fafbfd);
+}
+
+.card-title { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.card-value { font-size: 21px; font-weight: bold; }
+.card-sub { color: var(--muted); font-size: 11px; margin-top: 6px; }
+
+.grandtotal-box {
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.grandtotal-box h2 { border-color: var(--accent); }
+.big-number { font-size: 26px; font-weight: bold; margin: 6px 0; }
+
+.chart { max-width: 800px; width: 100%; }
+.chart .bar { fill: var(--accent); opacity: 0.85; }
+.chart .axis { font-size: 13px; fill: var(--muted); }
+.chart .val { font-size: 12px; fill: var(--text); }

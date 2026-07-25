@@ -7,3 +7,6 @@ eval_result_*.json
 *.pem
 certs/
 *.zip
+
+# 資産データ(個人情報)はコミットしない
+asset-tracker/private/
